@@ -803,8 +803,8 @@ export default function ShandongStorageCalculator() {
       description: '容量出租 / 长协收益锁定',
     },
     {
-      label: '辅助服务',
-      shortLabel: '辅助',
+      label: '调频收益',
+      shortLabel: '调频',
       value: results.yearlyData[0]?.breakdown.aux ?? 0,
       color: 'from-orange-500 to-amber-400',
       glow: 'shadow-orange-500/20',
@@ -1044,13 +1044,14 @@ export default function ShandongStorageCalculator() {
                     <div className="absolute inset-x-0 top-20 h-px bg-gradient-to-r from-transparent via-cyan-300/30 to-transparent"></div>
                   </div>
 
-                  <div className="relative mb-6 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+                  <div className="relative mb-8 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
                     <div>
                       <p className="text-xs font-semibold uppercase tracking-[0.28em] text-cyan-300/80">Revenue Structure Capsule</p>
-                      <h3 className="mt-2 text-2xl font-bold text-white">收益结构科技舱</h3>
-                      <p className="mt-2 max-w-2xl text-sm text-slate-300">
-                        以首年收益为基准，将现货套利、容量补偿、容量租赁与辅助服务拆解为四条收益流。鼠标悬停卡片可查看收益强度与关键来源。
-                      </p>
+                      <h3 className="mt-2 text-3xl md:text-4xl font-extrabold tracking-tight">
+                        <span className="text-white">数据实时展示舱</span>
+                        <span className="mx-2 italic font-black text-cyan-300/90">//</span>
+                        <span className="text-cyan-300">首年总收益</span>
+                      </h3>
                     </div>
                     <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-white/5 px-4 py-2 text-sm text-cyan-100 backdrop-blur-sm">
                       <span className="h-2 w-2 rounded-full bg-cyan-300 shadow-[0_0_12px_rgba(103,232,249,0.9)]"></span>
@@ -1060,6 +1061,18 @@ export default function ShandongStorageCalculator() {
 
                   <div className="relative grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch">
                     <div className="lg:col-span-6 space-y-5">
+                      <div className="relative mx-auto flex h-[360px] w-full max-w-[560px] items-center justify-center">
+                        <div className="absolute inset-5 rounded-full border border-cyan-300/10"></div>
+                        <div className="absolute inset-10 rounded-full border border-cyan-300/15 border-dashed animate-pulse"></div>
+                        <div className="absolute inset-16 rounded-full border border-violet-300/10"></div>
+                        <div className="absolute h-72 w-[22rem] rounded-[2.5rem] bg-[radial-gradient(circle,_rgba(34,211,238,0.35),_rgba(59,130,246,0.16)_45%,_rgba(15,23,42,0)_72%)] blur-sm"></div>
+                        <div className="relative flex h-60 w-[25rem] flex-col items-center justify-center rounded-[2.25rem] border border-cyan-300/20 bg-slate-950/80 px-8 text-center shadow-[0_0_64px_rgba(34,211,238,0.24)] backdrop-blur-sm">
+                          <span className="text-[11px] uppercase tracking-[0.28em] text-cyan-300/70">Core Revenue</span>
+                          <strong className="mt-4 whitespace-nowrap text-[3.6rem] font-semibold leading-none tracking-tight text-white">{formatNumber(firstYearRevenue)}</strong>
+                          <span className="mt-2 text-sm text-slate-400">万元 / 首年</span>
+                        </div>
+                      </div>
+
                       <div className="mx-auto grid w-full max-w-[560px] grid-cols-4 gap-3">
                         {revenueStructure.map(item => (
                           <div
@@ -1076,50 +1089,6 @@ export default function ShandongStorageCalculator() {
                         ))}
                       </div>
 
-                      <div className="relative mx-auto flex h-[360px] w-full max-w-[560px] items-center justify-center">
-                        <div className="absolute inset-5 rounded-full border border-cyan-300/10"></div>
-                        <div className="absolute inset-10 rounded-full border border-cyan-300/15 border-dashed animate-pulse"></div>
-                        <div className="absolute inset-16 rounded-full border border-violet-300/10"></div>
-                        <div className="absolute h-72 w-[22rem] rounded-[2.5rem] bg-[radial-gradient(circle,_rgba(34,211,238,0.35),_rgba(59,130,246,0.16)_45%,_rgba(15,23,42,0)_72%)] blur-sm"></div>
-                        <div className="relative flex h-60 w-[25rem] flex-col items-center justify-center rounded-[2.25rem] border border-cyan-300/20 bg-slate-950/80 px-8 text-center shadow-[0_0_64px_rgba(34,211,238,0.24)] backdrop-blur-sm">
-                          <span className="text-[11px] uppercase tracking-[0.28em] text-cyan-300/70">Core Revenue</span>
-                          <strong className="mt-4 whitespace-nowrap text-[3.6rem] font-semibold leading-none tracking-tight text-white">{formatNumber(firstYearRevenue)}</strong>
-                          <span className="mt-2 text-sm text-slate-400">万元 / 首年</span>
-                        </div>
-                      </div>
-
-                      <div className="mx-auto w-full max-w-[560px] rounded-[28px] border border-white/10 bg-slate-950/40 px-6 py-5 backdrop-blur-md shadow-[0_12px_40px_rgba(8,15,30,0.35)]">
-                        <div className="mb-3 flex items-center justify-between">
-                          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-cyan-300/70">Background Params</p>
-                          <span className="text-[11px] text-slate-500">收益驱动口径</span>
-                        </div>
-                        <div className="grid grid-cols-1 gap-x-6 gap-y-4 text-left text-[11px] text-slate-300 md:grid-cols-3">
-                          <div>
-                            <p className="text-slate-500">系统容量</p>
-                            <p className="mt-0.5 font-mono text-cyan-100">{formatNumber(params.capacityMWh)} MWh</p>
-                          </div>
-                          <div>
-                            <p className="text-slate-500">日循环次数</p>
-                            <p className="mt-0.5 font-mono text-cyan-100">{formatNumber(params.cyclesPerDay)} 次/天</p>
-                          </div>
-                          <div>
-                            <p className="text-slate-500">综合效率</p>
-                            <p className="mt-0.5 font-mono text-cyan-100">{(params.efficiency * 100).toFixed(1)}%</p>
-                          </div>
-                          <div>
-                            <p className="text-slate-500">系统时长</p>
-                            <p className="mt-0.5 font-mono text-cyan-100">{formatNumber(params.systemDuration)} h</p>
-                          </div>
-                          <div>
-                            <p className="text-slate-500">现货净价差</p>
-                            <p className="mt-0.5 font-mono text-cyan-100">{params.spotSpread.toFixed(4)} 元/kWh</p>
-                          </div>
-                          <div>
-                            <p className="text-slate-500">DOD 深度</p>
-                            <p className="mt-0.5 font-mono text-cyan-100">{(params.dodDepth * 100).toFixed(1)}%</p>
-                          </div>
-                        </div>
-                      </div>
                     </div>
 
                     <div className="lg:col-span-6 grid grid-cols-1 gap-x-5 gap-y-6 md:grid-cols-2 md:auto-rows-fr lg:h-full">
@@ -1246,7 +1215,7 @@ export default function ShandongStorageCalculator() {
                         { label: '现货套利', value: results.yearlyData[0].breakdown.spot, color: 'bg-blue-500' },
                         { label: '容量补偿', value: results.yearlyData[0].breakdown.comp, color: 'bg-purple-500' },
                         { label: '容量租赁', value: results.yearlyData[0].breakdown.lease, color: 'bg-green-500' },
-                        { label: '辅助服务', value: results.yearlyData[0].breakdown.aux, color: 'bg-orange-500' },
+                        { label: '调频收益', value: results.yearlyData[0].breakdown.aux, color: 'bg-orange-500' },
                       ].map((item, idx) => {
                         const total = results.yearlyData[0].revenue;
                         const percent = total > 0 ? (item.value / total) * 100 : 0;
