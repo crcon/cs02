@@ -1838,7 +1838,7 @@ export default function ShandongStorageCalculator() {
                       </div>
                     </div>
 
-                    <div className={`relative grid grid-cols-2 ${isStorage ? 'lg:grid-cols-6' : 'lg:grid-cols-5'} gap-5`}>
+                    <div className={`relative grid grid-cols-2 ${isStorage ? 'lg:grid-cols-5' : 'lg:grid-cols-4'} gap-5`}>
                       {([
                         ...(isStorage ? [{
                           key: 'duration',
@@ -1873,20 +1873,12 @@ export default function ShandongStorageCalculator() {
                           hint: `${yearFee.toLocaleString('zh-CN', { maximumFractionDigits: 0 })} 元/年`,
                         },
                         {
-                          key: 'month',
-                          label: '月度容量电费',
-                          sub: 'Monthly Capacity Fee',
-                          value: (monthFee / 10000).toFixed(2),
-                          unit: '万元',
-                          hint: `年费 ÷ 12`,
-                        },
-                        {
-                          key: 'perKw',
-                          label: '单位装机容量电费',
-                          sub: 'Unit Capacity Fee',
-                          value: perKw.toFixed(2),
-                          unit: '元/(kW·年)',
-                          hint: `含 K 与可靠容量系数后等效值`,
+                          key: 'peakT',
+                          label: '净负荷高峰持续时长',
+                          sub: 'Net Peak Duration T',
+                          value: Number(params.capPeakHours).toFixed(2),
+                          unit: 'h',
+                          hint: `近3年净负荷高峰最大持续小时`,
                         },
                       ] as Array<{ key: string; label: string; sub: string; value: string; unit: string; hint: string }>).map((it, idx) => (
                         <div
